@@ -14,7 +14,7 @@ window.SITE = {
 
   hero: {
     title: "I run the operation behind a growing business.",
-    lede: "I lead teams, build processes and run the systems that let a business grow.",
+    lede: "I turn scattered work into clear processes, shared records and systems that help a business grow.",
     lines: ["I run the operation", "behind a growing", "business."],
     cta: "See what I have built",
     ctaTarget: "#work",
@@ -29,7 +29,7 @@ window.SITE = {
   neoCase: {
     eyebrow: "Neo Smart \u00b7 Now",
     title: "Building the systems behind a growing business",
-    role: "Operations Coordinator at Neo Smart, a laboratory equipment supplier serving the GCC and beyond. I run IT and administration, work with management on how the business should run as it scales, and advise the core team where it helps.",
+    role: "Operations Coordinator at Neo Smart, a laboratory equipment supplier serving the GCC and beyond. I coordinate IT, administration, HR processes, inventory and freight, and work with management and department teams to make operations easier to track and hand over.",
     parts: [
       {
         t: "Business challenge",
@@ -45,12 +45,8 @@ window.SITE = {
       },
       {
         t: "What I owned",
-        p: "The workflow design, the phased rollout of the in-house system, coordination across teams and outside partners, inventory and stock valuation, inventory reporting, and the HR side of the business.",
+        p: "Workflow mapping, phased implementation of the in-house system, coordination across departments and outside partners, inventory and stock valuation reporting, and HR processes and documentation.",
       },
-    ],
-    gallery: [
-      { base: "assets/img/neosmart-dashboard-overview", alt: "Management overview in the Neo Smart in-house system, with personal details hidden", t: "The management overview", d: "Compliance, asset use and documents needing action, on one screen. Private details hidden." },
-      { base: "assets/img/neosmart-dashboard-compliance", alt: "Compliance view in the Neo Smart in-house system, with personal details hidden", t: "Compliance, most urgent first", d: "Every tracked document, with expired and upcoming renewals at the top. Private details hidden." },
     ],
     progress: {
       t: "Progress",
@@ -65,7 +61,7 @@ window.SITE = {
       rolling: {
         t: "Still rolling out",
         items: [
-          { t: "The in-house system, released one phase at a time with the team." },
+          { t: "Additional modules and cross-department workflows in the in-house system, introduced in phases with the team." },
         ],
       },
     },
@@ -164,10 +160,28 @@ window.SITE = {
     title: "The journey so far",
     lede: "Start with where I am now, then see the whole story in the order it happened.",
     featured: [
-      { id: "case", tag: "Neo Smart \u00b7 Now", t: "Running the operation as the business scales", d: "I run IT, administration, inventory and HR for a laboratory equipment company serving the GCC and beyond, and built the in-house system management reads the business from.", proof: "Live now: document and compliance tracking, with expired and upcoming renewals at the top.", cta: "Read the case" },
+      { id: "case", tag: "Neo Smart \u00b7 Now", t: "Running the operation as the business scales", d: "I coordinate IT, administration, HR processes, inventory and freight, while helping departments work from clearer records and handovers.", proof: "Live now: document and compliance tracking, with expired and upcoming renewals at the top.", cta: "Read the case" },
       { id: "positioning", tag: "Neo Smart \u00b7 Brand", t: "Making the range, and the company, easy to trust", d: "A 17-family range, partner lines and a full project service, presented as one brand across the website, catalogue, profile and events.", proof: "The About page now shows how a project is delivered, in five clear steps.", cta: "Read the case" },
     ],
     allLabel: "The full story, in order",
+    selectedTitle: "Selected projects",
+    selectedLede: "Three more examples of website delivery and management reporting. Each opens the existing project detail.",
+    selected: [
+      { id: "catalogue", label: "Nawa Global", detail: "Website and catalogue" },
+      { id: "dashboard", label: "Power BI", detail: "Independent sales dashboard" },
+      { id: "nexa", label: "NexaBio Scientific", detail: "Website within the Neo Smart group" },
+    ],
+  },
+
+  capabilities: {
+    title: "What I bring together",
+    items: [
+      { t: "Business operations & process improvement", d: "Clarify ownership, handovers and records so routine work can be repeated and measured." },
+      { t: "Business systems & ERP implementation", d: "Map requirements with teams, introduce workflows in phases and make reporting useful to management." },
+      { t: "Websites & cloud infrastructure", d: "Build clear digital experiences and maintain the hosting and systems that support them." },
+      { t: "Software project delivery", d: "Translate needs into approved requirements, coordinate delivery and carry work through testing and handover." },
+      { t: "Data analytics & management reporting", d: "Turn scattered operational data into readable reports and decisions." },
+    ],
   },
 
   how: {
@@ -280,7 +294,7 @@ window.SITE = {
     paras: [
       "I am drawn to the space between teams, where work gets lost and nobody sees the full picture. That is where I do my best work.",
       "I started technical, with BIM, data science and then software delivery. That lets me talk to developers and still think like management.",
-      "Today I am the Operations Coordinator at a laboratory equipment company in Ajman that supplies laboratories across the GCC and beyond. I run IT, administration, inventory and HR, and work with management on how the business should run as it scales, from the systems to the way the company presents itself.",
+      "Today I am the Operations Coordinator at Neo Smart in Ajman. I coordinate work across IT, administration, HR processes, freight and inventory, and help sales, warehouse, service and accounts establish clearer reporting, documentation and handovers. I have also helped strengthen the company's digital presence and am introducing business systems in phases with the team.",
     ],
     aimLabel: "My aim",
     aim: "To build and lead the operations of a growing business: its people, process and systems.",
@@ -353,7 +367,7 @@ window.SITE = {
     body: "Choose the one that fits. The email opens with a few questions to answer, and I reply personally.",
     paths: [
       { id: "hire", cta: "Discuss a role", subject: "A role at our company", body: "Hi Mohammed,\n\nI would like to discuss a role with you.\n\n1. What does your business do?\n\n2. Where is operations stretched?\n\n3. What do you want from the role?\n\nBest way to reach me:\n" },
-      { id: "project", cta: "Discuss a project", subject: "A website, brand or dashboard project", body: "Hi Mohammed,\n\nI would like to discuss a project with you.\n\n1. What do you need built?\n\n2. Who is it for?\n\n3. When do you need it?\n\nBest way to reach me:\n" },
+      { id: "project", cta: "Discuss a project", subject: "Project enquiry", body: "Hi Mohammed,\n\nI would like to discuss a project.\n\nProject type:\nBusiness requirement:\nExpected delivery timeline:\nApproximate budget (if available):\nPreferred contact method:\n\nAdditional context or links:\n" },
     ],
   },
 };

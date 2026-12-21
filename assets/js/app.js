@@ -96,6 +96,7 @@
       var tiles = buildTiles();
       var cur = ref(null);
       var dlg = ref(null);
+      var lastTrigger = null;
       var copied = ref(false);
       function copyEmail() {
         var done = function () { copied.value = true; setTimeout(function () { copied.value = false; }, 2200); };
@@ -114,9 +115,10 @@
       }
 
       function find(id) { for (var i = 0; i < tiles.length; i++) if (tiles[i].id === id) return tiles[i]; return null; }
-      function openTile(id) {
+      function openTile(id, event) {
         var t = find(id);
         if (!t) return;
+        lastTrigger = event && event.currentTarget ? event.currentTarget : null;
         cur.value = t;
         nextTick(function () {
           var d = dlg.value;
@@ -130,6 +132,9 @@
         cur.value = null;
         document.documentElement.classList.remove("lock");
         try { history.replaceState(null, "", "#work"); } catch (e) {}
+        var target = lastTrigger || document.getElementById("work-t");
+        lastTrigger = null;
+        if (target && target.isConnected) target.focus();
       }
       function backdrop(e) { if (e.target === dlg.value) closeSheet(); }
       function fromHash() {
@@ -166,7 +171,7 @@
             var io = new IntersectionObserver(function (es) {
               es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
             }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
-            document.querySelectorAll(".work .big, .work-lede, .feat, .rows-label, .rows .row, .trio .big, .trio-lede, .trio-cards, .how-head, .how-phases, .steps, .steps li, .about-text, .aim, .edu-block, .contact h2, .contact-lede, .path-card, .next li, .direct, .trio-cta").forEach(function (el) {
+            document.querySelectorAll(".work .big, .work-lede, .feat, .selected-projects, .rows-label, .rows .row, .capabilities, .how-head, .how-phases, .steps, .steps li, .about-text, .aim, .edu-block, .contact h2, .contact-lede").forEach(function (el) {
               var p = el.parentElement, n = seen.get(p) || 0;
               seen.set(p, n + 1);
               el.setAttribute("data-rv", "");
@@ -198,10 +203,10 @@
         </div></section>
 
         <section class="section work" id="work" aria-labelledby="work-t"><div class="wrap">
-          <h2 class="big" id="work-t">{{ S.work.title }}</h2>
+          <h2 class="big" id="work-t" tabindex="-1">{{ S.work.title }}</h2>
           <p class="work-lede">{{ S.work.lede }}</p>
           <div class="feat">
-            <button v-for="f in S.work.featured" :key="f.id" type="button" class="feat-card" @click="openTile(f.id)">
+            <button v-for="f in S.work.featured" :key="f.id" type="button" class="feat-card" @click="openTile(f.id, $event)">
               <span class="feat-tag">{{ f.tag }}</span>
               <span class="feat-t">{{ f.t }}</span>
               <span class="feat-d">{{ f.d }}</span>
@@ -209,10 +214,18 @@
               <span class="feat-go">{{ f.cta }}</span>
             </button>
           </div>
+          <div class="selected-projects" aria-labelledby="selected-t">
+            <div><h3 id="selected-t">{{ S.work.selectedTitle }}</h3><p>{{ S.work.selectedLede }}</p></div>
+            <ul><li v-for="p in S.work.selected" :key="p.id">
+              <button type="button" @click="openTile(p.id, $event)" :aria-label="p.label + ': ' + p.detail + ', open project details'">
+                <b>{{ p.label }}</b><span>{{ p.detail }}</span><span aria-hidden="true">↗</span>
+              </button>
+            </li></ul>
+          </div>
           <h3 class="rows-label">{{ S.work.allLabel }}</h3>
           <ul class="rows">
             <li v-for="t in rows" :key="t.id">
-              <button type="button" class="row" :id="'tile-' + t.id" @click="openTile(t.id)" :aria-label="t.title + ', open details'">
+              <button type="button" class="row" :id="'tile-' + t.id" @click="openTile(t.id, $event)" :aria-label="t.title + ', open details'">
                 <span class="row-tag">{{ t.tag }}</span><span class="row-t">{{ t.title }}</span><span class="row-s">{{ t.short }}</span><span class="row-go" aria-hidden="true">Details</span>
               </button>
             </li>
@@ -224,6 +237,11 @@
             <div class="how-side"><p>{{ S.how.p }}</p></div></div>
           <div class="how-phases" aria-hidden="true"><span v-for="ph in S.how.phases" :key="ph.t" :style="{ gridColumn: 'span ' + ph.span }">{{ ph.t }}</span></div>
           <ol class="steps"><li v-for="(x, i) in S.how.steps" :key="x.t"><span class="hs-n">{{ i + 1 }}</span><b>{{ x.t }}</b><span class="hs-d">{{ x.d }}</span></li></ol>
+        </div></section>
+
+        <section class="section capabilities" id="capabilities" aria-labelledby="capabilities-t"><div class="wrap">
+          <h2 class="big" id="capabilities-t">{{ S.capabilities.title }}</h2>
+          <ul class="cap-list"><li v-for="item in S.capabilities.items" :key="item.t"><h3>{{ item.t }}</h3><p>{{ item.d }}</p></li></ul>
         </div></section>
 
         <section class="section about" id="about" aria-labelledby="about-t"><div class="wrap">
@@ -257,7 +275,6 @@
             <div class="sheet-parts two"><article v-for="x in S.neoCase.parts" :key="x.t"><h3>{{ x.t }}</h3><p>{{ x.p }}</p></article></div>
             <div class="status"><div class="status-lead"><h3>{{ S.neoCase.progress.t }}</h3><p>{{ S.neoCase.progress.p }}</p></div>
               <div class="status-col" v-for="g in [S.neoCase.progress.inUse, S.neoCase.progress.rolling]" :key="g.t"><h4>{{ g.t }}</h4><ul><li v-for="i in g.items" :key="i.t">{{ i.t }}</li></ul></div></div>
-            <div class="ba stack"><case-shot v-for="g in S.neoCase.gallery" :key="g.base" kind="plain" optional :base="g.base" :alt="g.alt" :caption="g.t" :text="g.d"></case-shot></div>
           </template>
 
           <template v-else-if="cur.kind === 'brand'">
